@@ -56,12 +56,12 @@ if(!calm){
 // Perakit brief
 const chip=(box,type,arr,on)=>$(box).innerHTML=arr.map((v,i)=>`<label><input type="${type}" name="${box}" id="${box}-${i}" value="${v}"${i===on?' checked':''}><span>${v}</span></label>`).join('');
 chip('q1','checkbox',['Konten media sosial','Video promosi','Landing page','Website usaha','Aplikasi web'],3);
-chip('q2','radio',['Menambah penjualan','Mengenalkan merek','Meluncurkan produk','Merapikan citra usaha'],0);
-chip('q3','radio',['Secepatnya','Dalam sebulan','Fleksibel'],1);
+chip('q2','radio',['Menambah penjualan','Mengenalkan usaha','Meluncurkan produk','Memperbarui tampilan usaha'],0);
+chip('q3','radio',['Secepatnya','Dalam sebulan','Tidak buru-buru'],1);
 const pick=n=>[...document.querySelectorAll(`[name=${n}]:checked`)].map(x=>x.value).join(', ');
 const data=()=>[['Nama',$('b-nama').value.trim()],['Usaha',$('b-usaha').value.trim()],['Kebutuhan',pick('q1')],['Tujuan',pick('q2')],['Target selesai',pick('q3')],['Catatan',$('b-cat').value.trim()]].filter(x=>x[1]);
-const teks=()=>'Halo RexMedia, saya ingin membahas proyek.\n\n'+data().map(x=>x.join(': ')).join('\n');
+const teks=()=>'Halo RexMedia, saya mau tanya soal proyek.\n\n'+data().map(x=>x.join(': ')).join('\n');
 const upd=()=>{$('dl').innerHTML=data().map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('');$('wa').href=`https://wa.me/${nomorWA}?text=${encodeURIComponent(teks())}`};
 $('fm').oninput=upd;$('fm').onchange=upd;$('fm').onsubmit=e=>e.preventDefault();upd();
-$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(teks());$('ms').textContent='Brief tersalin. Tempel di chat atau email.'}catch{$('ms').textContent='Browser menolak menyalin. Pilih teks di tiket lalu salin manual.'}};
+$('cp').onclick=async()=>{try{await navigator.clipboard.writeText(teks());$('ms').textContent='Pesan tersalin. Tempel di chat atau email.'}catch{$('ms').textContent='Tidak bisa menyalin otomatis. Pilih teksnya lalu salin manual.'}};
 }

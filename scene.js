@@ -91,7 +91,7 @@ const debu=new T.Points(dg,new T.PointsMaterial({color:0x9cc3ff,size:.028,transp
 let w=0,h=0,jauh=8,lebar=true,vis=true,mx=0,my=0,cx=0,cy=0,ps0=0,mulai=0,mutu=1,lalu=0,jml=0,n=0;
 const ukur=()=>{const b=cv.parentNode.getBoundingClientRect();w=b.width;h=b.height;if(!w||!h)return;lebar=w>900;
  R.setPixelRatio(Math.max(1,Math.min(Math.max(devicePixelRatio,1.5),1.75)*mutu));R.setSize(w,h,false);cam.aspect=w/h;
- cam.setViewOffset(w,h,lebar?-w*.2:0,lebar?-h*.03:-h*.13,w,h);
+ cam.setViewOffset(w,h,lebar?-w*.2:0,lebar?-h*.03:-h*(h<740?.21:.13),w,h);
  const t=Math.tan(Math.PI/12)*2;jauh=Math.max((lebar?5:4.5)/(t*cam.aspect*(lebar?.62:.96)),3.6/(t*(lebar?.72:.5)));S.fog.near=jauh*1.36+2.5;S.fog.far=jauh*1.36+17;cam.updateProjectionMatrix()};
 const hint=document.querySelector('.hint'),fase=[...document.querySelectorAll('.fs')];
 const gambar=now=>{
